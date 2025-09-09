@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plantix App - Comprehensive Business Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(45deg, #2E8B57, #228B22);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            font-style: italic;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .nav-container {
+            background: #f8f9fa;
+            padding: 20px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .nav-item {
+            background: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #495057;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 4px solid transparent;
+        }
+
+        .nav-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+            border-left-color: #28a745;
+            color: #28a745;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+            scroll-margin-top: 100px;
+        }
+
+        .section h2 {
+            color: #2E8B57;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #28a745;
+        }
+
+        .section h3 {
+            color: #495057;
+            font-size: 1.4rem;
+            margin: 25px 0 15px 0;
+            font-weight: 600;
+        }
+
+        .section h4 {
+            color: #6c757d;
+            font-size: 1.1rem;
+            margin: 15px 0 10px 0;
+            font-weight: 600;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #e8f5e8, #f0f8f0);
+            border-left: 5px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            border-color: #28a745;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(40, 167, 69, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #28a745;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #6c757d;
+            font-weight: 500;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .feature-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 4px solid #007bff;
+        }
+
+        .feature-card h5 {
+            color: #007bff;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .list-columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .strength { border-left-color: #28a745; }
+        .weakness { border-left-color: #dc3545; }
+        .opportunity { border-left-color: #17a2b8; }
+        .threat { border-left-color: #ffc107; }
+
+        ul, ol {
+            padding-left: 25px;
+            margin: 10px 0;
+        }
+
+        li {
+            margin: 5px 0;
+            color: #495057;
+        }
+
+        .swot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .swot-card {
+            border-radius: 12px;
+            padding: 25px;
+            color: white;
+            font-weight: 500;
+        }
+
+        .swot-strengths { background: linear-gradient(135deg, #28a745, #20c997); }
+        .swot-weaknesses { background: linear-gradient(135deg, #dc3545, #fd7e14); }
+        .swot-opportunities { background: linear-gradient(135deg, #17a2b8, #6f42c1); }
+        .swot-threats { background: linear-gradient(135deg, #ffc107, #e83e8c); }
+
+        .swot-card h3 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .swot-card ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .swot-card li {
+            color: rgba(255,255,255,0.9);
+            margin: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .swot-card li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        th {
+            background: #28a745;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .section h2 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌱 PLANTIX APP</h1>
+            <div class="tagline">"Your Crop Doctor" - AI-powered plant disease detection and agricultural advisory platform</div>
+        </div>
+
+        <nav class="nav-container">
+            <div class="nav-grid">
+                <a href="#financial" class="nav-item">💰 Financial Resources</a>
+                <a href="#investors" class="nav-item">🏛️ Investors</a>
+                <a href="#target-market" class="nav-item">🎯 Target Market</a>
+                <a href="#market-share" class="nav-item">📈 Market Share</a>
+                <a href="#marketing" class="nav-item">🚀 Marketing</a>
+                <a href="#distribution" class="nav-item">📱 Distribution</a>
+                <a href="#pricing" class="nav-item">💵 Pricing</a>
+                <a href="#features" class="nav-item">🛠️ Features</a>
+                <a href="#reviews" class="nav-item">⭐ Reviews</a>
+                <a href="#quality" class="nav-item">🏆 Quality</a>
+                <a href="#swot" class="nav-item">📊 SWOT Analysis</a>
+                <a href="#metrics" class="nav-item">📈 Key Metrics</a>
+            </div>
+        </nav>
+
+        <div class="content">
+            <section id="financial" class="section">
+                <h2>💰 FINANCIAL RESOURCES & FUNDING</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number">$20M</span>
+                        <div class="stat-label">Total VC Funding</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">€6.6M</span>
+                        <div class="stat-label">Series A Round</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">2023</span>
+                        <div class="stat-label">HELM Acquisition</div>
+                    </div>
+                </div>
+
+                <h3>Key Funding Rounds</h3>
+                <div class="highlight-box">
+                    <ol>
+                        <li><strong>Seed Round:</strong> $1M (early stage)</li>
+                        <li><strong>Series A (2019):</strong> €6.6M led by RTP Global</li>
+                        <li><strong>Additional rounds:</strong> Up to $20M total by 2022</li>
+                        <li><strong>Acquisition (2023):</strong> Acquired by HELM (Chemical Manufacturing) on April 27, 2023</li>
+                    </ol>
+                </div>
+            </section>
+
+            <section id="investors" class="section">
+                <h2>🏛️ INVESTORS</h2>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h5>🎯 Major Institutional Investors</h5>
+                        <ul>
+                            <li><strong>RTP Global</strong> (Lead Series A investor)</li>
+                            <li><strong>Index Ventures</strong></li>
+                            <li><strong>Atlantic Labs</strong></li>
+                            <li><strong>Piton Capital</strong></li>
+                        </ul>
+                    </div>
+                    <div class="feature-card">
+                        <h5>🌟 Additional Backers</h5>
+                        <ul>
+                            <li><strong>Happiness Capital</strong></li>
+                            <li><strong>AENU</strong></li>
+                            <li><strong>European Union</strong> funding</li>
+                            <li><strong>German Federal Ministry</strong> (EXIST program)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>Total:</strong> 7 institutional investors including RTP Global, Index Ventures and Happiness Capital
+                </div>
+            </section>
+
+            <section id="target-market" class="section">
+                <h2>🎯 TARGET MARKET</h2>
+
+                <h3>1. Geographic Demographics & Distribution</h3>
+                
+                <h4>📍 Major Impact Cities & States in India</h4>
+                <div class="list-columns">
+                    <div>
+                        <h5><strong>High-Usage States:</strong></h5>
+                        <ul>
+                            <li><strong>Andhra Pradesh</strong> (Telugu launch, Vijayawada - 2017)</li>
+                            <li><strong>Telangana</strong> (Hyderabad metropolitan area)</li>
+                            <li><strong>Maharashtra</strong> (Pune, Mumbai agricultural belts)</li>
+                            <li><strong>Punjab</strong> (Ludhiana, Amritsar regions)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5><strong>Expanding Markets:</strong></h5>
+                        <ul>
+                            <li><strong>Madhya Pradesh</strong> (Indore, Bhopal agricultural zones)</li>
+                            <li><strong>Uttar Pradesh</strong> (Western UP, Meerut division)</li>
+                            <li><strong>Haryana</strong> (Gurgaon, Rohtak agricultural areas)</li>
+                            <li><strong>Emerging:</strong> Bihar, West Bengal, Rajasthan, Gujarat, Karnataka</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h4>🌍 Worldwide Presence</h4>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number">100+</span>
+                        <div class="stat-label">Countries</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">135M</span>
+                        <div class="stat-label">Global Downloads</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">25M</span>
+                        <div class="stat-label">India Downloads</div>
+                    </div>
+                </div>
+
+                <h3>2. User Volume & Engagement Statistics</h3>
+                
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Metric</th>
+                                <th>India</th>
+                                <th>Global</th>
+                                <th>Percentage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Total Downloads</strong></td>
+                                <td>25 million</td>
+                                <td>135 million</td>
+                                <td>18.5% of global</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Annual Active Users</strong></td>
+                                <td>6 million</td>
+                                <td>10 million</td>
+                                <td>60% from India</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Monthly Active Users</strong></td>
+                                <td>1 million</td>
+                                <td>2-3 million</td>
+                                <td>33-50% from India</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Daily Active Users</strong></td>
+                                <td>134,000</td>
+                                <td>70,000</td>
+                                <td>Strong engagement</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>3. Professional Demographics</h3>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number">75%</span>
+                        <div class="stat-label">Smallholder Farmers<br>(0.5-5 acres)</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">15%</span>
+                        <div class="stat-label">Extension Workers<br>(50-100 farmers each)</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">8%</span>
+                        <div class="stat-label">Agri-Retailers<br>& Input Dealers</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">2%</span>
+                        <div class="stat-label">Other Agricultural<br>Professionals</div>
+                    </div>
+                </div>
+
+                <h3>4. Income Demographics (India)</h3>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h5>💰 Marginal Farmers (40% of users)</h5>
+                        <p><strong>₹50,000-₹1,20,000 annually</strong><br>($600-$1,440)</p>
+                    </div>
+                    <div class="feature-card">
+                        <h5>💰 Small Farmers (35% of users)</h5>
+                        <p><strong>₹1,20,000-₹2,50,000 annually</strong><br>($1,440-$3,000)</p>
+                    </div>
+                    <div class="feature-card">
+                        <h5>💰 Semi-Medium Farmers (20% of users)</h5>
+                        <p><strong>₹2,50,000-₹5,00,000 annually</strong><br>($3,000-$6,000)</p>
+                    </div>
+                    <div class="feature-card">
+                        <h5>💰 Medium Farmers (5% of users)</h5>
+                        <p><strong>₹5,00,000+ annually</strong><br>($6,000+)</p>
+                    </div>
+                </div>
+
+                <h3>5. Technology Adoption & Digital Literacy</h3>
+                
+                <div class="highlight-box">
+                    <h4>📱 Smartphone Penetration Context</h4>
+                    <ul>
+                        <li><strong>India Smartphone Users:</strong> 1+ billion (2023)</li>
+                        <li><strong>Rural Smartphone Penetration:</strong> 60-70%</li>
+                        <li><strong>Agricultural Smartphone Usage:</strong> 45-50% of farmers</li>
+                    </ul>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number">60%</span>
+                        <div class="stat-label">Basic Users<br>Photo, calls, limited navigation</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">30%</span>
+                        <div class="stat-label">Intermediate Users<br>Multiple apps, WhatsApp</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">10%</span>
+                        <div class="stat-label">Advanced Users<br>Multiple agri apps, forums</div>
+                    </div>
+                </div>
+
+                <h3>6. User Persona Segmentation</h3>
+                
+                <div class="list-columns">
+                    <div>
+                        <h4>👥 Gender Distribution</h4>
+                        <ul>
+                            <li><strong>Male Farmers:</strong> 85-90%</li>
+                            <li><strong>Female Farmers:</strong> 10-15% (growing)</li>
+                        </ul>
+
+                        <h4>📊 Age Demographics</h4>
+                        <ul>
+                            <li><strong>25-35 years:</strong> 40% (Tech-savvy young)</li>
+                            <li><strong>36-45 years:</strong> 35% (Established farmers)</li>
+                            <li><strong>46-55 years:</strong> 20% (Traditional adopters)</li>
+                            <li><strong>18-24 years:</strong> 5% (Students, new farmers)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>🎓 Educational Background</h4>
+                        <ul>
+                            <li><strong>Primary Education:</strong> 30%</li>
+                            <li><strong>Secondary Education:</strong> 45%</li>
+                            <li><strong>Higher Secondary:</strong> 20%</li>
+                            <li><strong>Graduate/Post-Graduate:</strong> 5%</li>
+                        </ul>
+
+                        <h4>💼 Economic Status</h4>
+                        <ul>
+                            <li><strong>Lower Income:</strong> 40% (<₹1.5L)</li>
+                            <li><strong>Lower-Middle:</strong> 45% (₹1.5-4L)</li>
+                            <li><strong>Middle Income:</strong> 15% (₹4L+)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>7. Language Support Matrix</h3>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h5>📱 Consumer App (B2C) - 18 Languages</h5>
+                        <p><strong>Indian Languages (8):</strong><br>
+                        Hindi, Telugu, Tamil, Marathi, Gujarati, Punjabi, Bengali, Kannada</p>
+                        <p><strong>International Languages (10):</strong><br>
+                        English, Spanish, Portuguese, French, German, Russian, Turkish, Arabic, Swahili, Indonesian</p>
+                    </div>
+                    <div class="feature-card">
+                        <h5>🏢 Plantix Vision API (B2B) - 20 Languages</h5>
+                        <p>All consumer languages plus Mandarin Chinese and Dutch</p>
+                        
+                        <h5>📊 Language Usage (India)</h5>
+                        <ul>
+                            <li><strong>Hindi:</strong> 35%</li>
+                            <li><strong>English:</strong> 25%</li>
+                            <li><strong>Telugu:</strong> 15%</li>
+                            <li><strong>Other Regional:</strong> 25%</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="market-share" class="section">
+                <h2>📈 MARKET SHARE</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number">135M</span>
+                        <div class="stat-label">Global Downloads</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">10M</span>
+                        <div class="stat-label">Annual Active Farmers</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">70K</span>
+                        <div class="stat-label">Daily Active Users</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">#1</span>
+                        <div class="stat-label">Education Category<br>(India Play Store)</div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Market Metric</th>
+                                <th>India</th>
+                                <th>Global</th>
+                                <th>Penetration</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Total Farmers</strong></td>
+                                <td>146 million</td>
+                                <td>570 million (smallholder)</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Smartphone Farmers</strong></td>
+                                <td>65-70 million</td>
+                                <td>200+ million</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Plantix Users</strong></td>
+                                <td>6 million active</td>
+                                <td>10 million active</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Market Penetration</strong></td>
+                                <td>8-10% of smartphone farmers</td>
+                                <td>5% of target market</td>
+                                <td>Leading position</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="marketing" class="section">
+                <h2>🚀 MARKETING STRATEGIES</h2>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h5>🎯 Core Strategy</h5>
+                        <ul>
+                            <li><strong>Freemium Model:</strong> Free app, monetize partnerships</li>
+                            <li><strong>Word-of-Mouth:</strong> Farmer-to-farmer recommendations</li>
+                            <li><strong>Local Language:</strong> 18 languages including regional</li>
+                            <li><strong>Community Building:</strong> Forums and peer learning</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card">
+                        <h5>📢 Key Tactics</h5>
+                        <ul>
+                            <li><strong>Extension Partnerships:</strong> Government services</li>
+                            <li><strong>Influencer Marketing:</strong> Local agricultural experts</li>
+                            <li><strong>Content Marketing:</strong> Educational resources</li>
+                            <li><strong>Mobile-First:</strong> Affordable smartphone focus</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="distribution" class="section">
+                <h2>📱 DISTRIBUTION CHANNELS</h2>
+                
+                <div class="list-columns">
+                    <div>
+                        <h4>🛒 Primary Channels</h4>
+                        <ul>
+                            <li><strong>Google Play Store</strong> (primary)</li>
+                            <li><strong>Agricultural extension networks</strong></li>
+                            <li><strong>Word-of-mouth referrals</strong></li>
+                            <li><strong>Partner retailer networks</strong></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>🏢 B2B Channels</h4>
+                        <ul>
+                            <li><strong>Plantix Vision API</strong> for enterprises</li>
+                            <li><strong>Partner Program</strong> for agri-retailers</li>
+                            <li><strong>Government partnerships</strong></li>
+                            <li><strong>Agricultural fairs and events</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="pricing" class="section">
+                <h2>💵 PRICING MODEL</h2>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h5>👨‍🌾 Consumer App (B2C)</h5>
+                        <p><strong>Free Download</strong> - Core diagnostic features free</p>
+                        <p><strong>Revenue Sources:</strong></p>
+                        <ul>
+                            <li>Commission on app-generated pesticide sales</li>
+                            <li>Connects farmers and retailers digitally</li>
+                            <li>Affiliate commissions from input sales</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card">
+                        <h5>🏢 B2B Solutions</h5>
+                        <ul>
+                            <li><strong>Plantix Vision API:</strong> Subscription-based</li>
+                            <li><strong>Partner Program:</strong> Commission-based</li>
+                            <li><strong>Analytics Platform:</strong> Data insights pricing</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="features" class="section">
+                <h2>🛠️ PRODUCT FEATURES</h2>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h5>🤖 AI-Powered Diagnosis</h5>
+                        <ul>
+                            <li>95%+ accuracy in disease detection</li>
+                            <li>Instant photo-based assessment</li>
+                            <li>Pests, diseases,
